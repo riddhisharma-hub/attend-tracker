@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: classpulse-workspace
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: classpulse-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: DATA_DIR
+        value: /data
+      - key: TRUST_PROXY
+        value: "true"
+      - key: FORCE_SECURE_COOKIES
+        value: "true"
+      - key: TRUSTED_PROXY_HOPS
+        value: "1"
+      - key: ADMIN_ROLL_NO
+        value: ADMIN
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_PATH
+        sync: false

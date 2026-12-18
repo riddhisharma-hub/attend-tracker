@@ -1,0 +1,12 @@
+{
+  "name": "classpulse-workspace",
+  "version": "1.0.0",
+  "description": "Hostable student attendance workspace with IP-locked accounts, single Admin-assigned Class Rep PDF board, and live UI customization.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

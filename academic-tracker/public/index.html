@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-bg-style="pop-grid" data-card-style="sticker" data-density="comfortable" data-layout="grid">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClassPulse — Student &amp; CR Workspace</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Funky Interactive Backdrop Layer -->
+  <div class="funky-backdrop" aria-hidden="true">
+    <div class="funky-pattern"></div>
+    <div class="funky-blob blob-a"></div>
+    <div class="funky-blob blob-b"></div>
+    <div class="funky-blob blob-c"></div>
+    <div id="pointer-glow" class="pointer-glow"></div>
+  </div>
+
+  <!-- Auth Gate (Create Account / Sign In) -->
+  <div id="auth-gate" class="auth-gate" hidden>
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            <path d="M8 7h8M8 11h6"/>
+          </svg>
+        </div>
+        <div>
+          <span class="auth-eyebrow">ClassPulse • Secure Workspace</span>
+          <h1 class="auth-title">Join your semester desk</h1>
+        </div>
+      </div>
+
+      <p class="auth-lead">
+        Create your personal student account (one account per IP address). Your semester desk, subjects, and attendance stay synced to your profile.
+      </p>
+
+      <div id="auth-error" class="auth-error" hidden></div>
+
+      <!-- Create Student Account Form -->
+      <form id="register-form" class="auth-form">
+        <div class="form-grid-2">
+          <label class="field-group">
+            <span class="field-label">Full Name *</span>
+            <input type="text" id="reg-name" class="field-input" placeholder="e.g. Aarav Mehta" required />
+          </label>
+          <label class="field-group">
+            <span class="field-label">Roll No / Student ID *</span>
+            <input type="text" id="reg-roll" class="field-input" placeholder="e.g. 24CS042" required />
+          </label>
+        </div>
+
+        <div class="form-grid-2">
+          <label class="field-group">
+            <span class="field-label">Department / Branch</span>
+            <input type="text" id="reg-dept" class="field-input" placeholder="e.g. Computer Science" value="Computer Science" />
+          </label>
+          <label class="field-group">
+            <span class="field-label">Semester</span>
+            <input type="text" id="reg-sem" class="field-input" placeholder="e.g. Semester 5 • Sec A" value="Semester 5 • Sec A" />
+          </label>
+        </div>
+
+        <div class="form-grid-2">
+          <label class="field-group">
+            <span class="field-label">Password (min 8 chars) *</span>
+            <input type="password" id="reg-password" class="field-input" minlength="8" placeholder="••••••••" required />
+          </label>
+          <label class="field-group">
+            <span class="field-label">Default Target (%)</span>
+            <input type="number" id="reg-target" class="field-input" min="0" max="100" value="75" />
+          </label>
+        </div>
+
+        <label class="field-group">
+          <span class="field-label">Avatar Vibe Color</span>
+          <div id="reg-avatar-colors" class="avatar-color-row"></div>
+        </label>
+
+        <button type="submit" class="btn btn-primary btn-lg">Create My Account &rarr;</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main Workspace Shell -->
+  <div id="app-shell" class="app-shell" hidden>
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            <path d="M8 7h8M8 11h6"/>
+          </svg>
+        </div>
+        <div class="title-block">
+          <div id="dashboard-title-mount"></div>
+          <div id="semester-name-mount"></div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <span id="save-indicator" class="save-indicator" aria-live="polite">
+          <span class="save-dot"></span>
+          <span class="save-text">Synced</span>
+        </span>
+
+        <button type="button" id="account-pill-btn" class="account-pill" title="Manage profile or sign out">
+          <span id="account-avatar" class="account-avatar">ST</span>
+          <span class="account-pill-meta">
+            <span id="account-pill-name" class="account-pill-name">Student</span>
+            <span id="account-pill-role" class="account-pill-role">Student</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          id="quick-theme-btn"
+          class="icon-btn"
+          title="Switch Light / Dark Mode"
+          aria-label="Switch Light or Dark Mode"
+        >
+          <svg id="theme-sun-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg id="theme-moon-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Reorderable Dashboard Sections -->
+    <main id="dashboard-main" class="dashboard-main"></main>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <div id="modal-dialog" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title">Dialog</h2>
+        <button type="button" id="modal-close-btn" class="icon-btn" aria-label="Close">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
